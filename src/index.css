@@ -1,0 +1,524 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-page: #F5F3EF;
+  --bg-container: #FFFFFF;
+  --bg-header-area: #FFFFFF;
+  --bg-header-cell: #F0EDE8;
+  --bg-cell: #FFFFFF;
+  --bg-cell-hover: #FDF9F5;
+  --bg-cell-selected: #EBF3FF;
+  --border-container: #E0DBD3;
+  --border-cell: #EAE6E0;
+  --border-selected: #4A90D9;
+  --text-title: #2C2A26;
+  --text-subtitle: #8C877F;
+  --text-header: #6B6660;
+  --text-cell: #2C2A26;
+  --btn-add-bg: #FFFFFF;
+  --btn-add-border: #D6D1C9;
+  --btn-add-color: #4A4540;
+  --btn-add-hover-bg: #F0EDE8;
+  --btn-undo-bg: #F0EDE8;
+  --btn-undo-border: #D6D1C9;
+  --btn-undo-color: #5C5750;
+  --btn-undo-hover-bg: #E8E4DE;
+  --scrollbar-track: #F0EDE8;
+  --scrollbar-thumb: #C9C4BC;
+  --error-bg: rgba(220, 53, 69, 0.08);
+  --error-text: #c0392b;
+  --circular-bg: rgba(230, 126, 34, 0.1);
+  --circular-text: #d35400;
+  --precedent-bg: #E8F5E9;
+  --precedent-border: #81C784;
+  --dependent-bg: #FFF3E0;
+  --dependent-border: #FFB74D;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-cell);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* App Layout */
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-header {
+  padding: 1.5rem 2rem;
+  background: var(--bg-header-area);
+  border-bottom: 1px solid var(--border-container);
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(135deg, #2C2A26 0%, #6B6660 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+.app-main {
+  flex: 1;
+  overflow: hidden;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Spreadsheet Container */
+.spreadsheet-container {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-container);
+  border-radius: 12px;
+  border: 1px solid var(--border-container);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 1rem;
+  background: var(--bg-container);
+  border-bottom: 1px solid var(--border-container);
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border-container);
+  margin: 0 0.25rem;
+}
+
+/* Base Button */
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* + Row, + Col Buttons */
+.btn.btn-add {
+  background: var(--btn-add-bg);
+  border: 1px solid var(--btn-add-border);
+  color: var(--btn-add-color);
+}
+
+.btn.btn-add:hover:not(:disabled) {
+  background: var(--btn-add-hover-bg);
+}
+
+/* - Row, - Col Buttons */
+.btn.btn-remove {
+  background: var(--bg-container);
+  border: 1px solid #E0C8C8;
+  color: #8B6B6B;
+}
+
+.btn.btn-remove:hover:not(:disabled) {
+  background: #FDF5F5;
+  border-color: #D4A8A8;
+  color: #7A5555;
+}
+
+/* Undo / Redo Buttons */
+.btn.btn-undo {
+  background: var(--btn-undo-bg);
+  border: 1px solid var(--btn-undo-border);
+  color: var(--btn-undo-color);
+}
+
+.btn.btn-undo:hover:not(:disabled) {
+  background: var(--btn-undo-hover-bg);
+}
+
+/* Export Button */
+.btn.btn-export {
+  background: var(--bg-container);
+  border: 1px solid #C2D4C2;
+  color: #4A6B4A;
+}
+
+.btn.btn-export:hover:not(:disabled) {
+  background: #F0F7F0;
+  border-color: #A8C8A8;
+  color: #3D5A3D;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ==================== Formula Bar ==================== */
+.formula-bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  background: var(--bg-container);
+  border-bottom: 1px solid var(--border-container);
+  height: 34px;
+}
+
+.formula-bar-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px;
+  padding: 0 0.75rem;
+  height: 100%;
+  background: var(--bg-header-cell);
+  color: var(--text-title);
+  font-size: 12px;
+  font-weight: 600;
+  border-right: 1px solid var(--border-container);
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+.formula-bar-fx {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.6rem;
+  height: 100%;
+  color: var(--text-subtitle);
+  font-size: 12px;
+  font-weight: 500;
+  font-style: italic;
+  border-right: 1px solid var(--border-cell);
+  user-select: none;
+}
+
+.formula-bar-input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-cell);
+  padding: 0 0.75rem;
+  font-family: 'Inter', monospace;
+  font-size: 13px;
+  outline: none;
+}
+
+.formula-bar-input::placeholder {
+  color: var(--scrollbar-thumb);
+  font-style: italic;
+}
+
+.formula-bar-input:focus {
+  background: var(--bg-cell-selected);
+}
+
+.formula-bar-input:disabled {
+  background: transparent;
+  cursor: default;
+}
+
+/* ==================== Grid ==================== */
+.grid-wrapper {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  user-select: none;
+}
+
+/* Custom Scrollbar */
+.grid-wrapper::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.grid-wrapper::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+.grid-wrapper::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+}
+
+.grid-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #B8B3AB;
+}
+
+.grid-wrapper::-webkit-scrollbar-corner {
+  background: var(--scrollbar-track);
+}
+
+.grid {
+  display: grid;
+  width: max-content;
+}
+
+/* Column & Row Headers */
+.header-cell {
+  background: var(--bg-header-cell);
+  color: var(--text-header);
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--border-cell);
+  border-bottom: 1px solid var(--border-cell);
+  position: sticky;
+  z-index: 2;
+  user-select: none;
+}
+
+.header-cell.corner {
+  top: 0;
+  left: 0;
+  z-index: 3;
+}
+
+.header-cell.col-header {
+  top: 0;
+  height: 30px;
+}
+
+.header-cell.row-header {
+  left: 0;
+}
+
+/* ==================== Cell ==================== */
+.cell {
+  height: 30px;
+  border-right: 1px solid var(--border-cell);
+  border-bottom: 1px solid var(--border-cell);
+  background: var(--bg-cell);
+  position: relative;
+  cursor: cell;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+  outline: none;
+}
+
+.cell:hover {
+  background: var(--bg-cell-hover);
+}
+
+/* Selected cell */
+.cell.selected {
+  background: var(--bg-cell-selected);
+  border: 1.5px solid var(--border-selected);
+  z-index: 1;
+}
+
+/* Precedent cells — green tint (feeds into selected) */
+.cell.precedent {
+  background: var(--precedent-bg);
+  border-color: var(--precedent-border);
+  z-index: 1;
+}
+
+.cell.precedent::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 1.5px solid var(--precedent-border);
+  pointer-events: none;
+  border-radius: 1px;
+}
+
+/* Dependent cells — orange tint (depends on selected) */
+.cell.dependent {
+  background: var(--dependent-bg);
+  border-color: var(--dependent-border);
+  z-index: 1;
+}
+
+.cell.dependent::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 1.5px solid var(--dependent-border);
+  pointer-events: none;
+  border-radius: 1px;
+}
+
+.cell-display {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0 0.5rem;
+  line-height: 28px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: var(--text-cell);
+}
+
+.cell-input {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid var(--border-selected);
+  background: var(--bg-cell-selected);
+  color: var(--text-cell);
+  padding: 0 0.5rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.15);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+}
+
+/* Error States */
+.cell.formula-error {
+  background: var(--error-bg);
+}
+.cell.formula-error .cell-display {
+  color: var(--error-text);
+  font-weight: 600;
+}
+
+.cell.circular-error {
+  background: var(--circular-bg);
+}
+.cell.circular-error .cell-display {
+  color: var(--circular-text);
+  font-weight: 600;
+}
+
+/* ==================== Drag & Selection ==================== */
+.cell-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.cell.in-selection {
+  background: rgba(74, 144, 217, 0.1);
+}
+
+.cell.in-fill-target {
+  background: rgba(140, 135, 127, 0.1);
+  border: 1px dashed #8C877F;
+  z-index: 1;
+}
+
+.fill-handle {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--border-selected);
+  border: 1px solid white;
+  cursor: crosshair;
+  z-index: 10;
+}
+
+/* ==================== Reset Modal ==================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+.modal {
+  background: var(--bg-container);
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+  max-width: 400px;
+  width: 100%;
+}
+
+.modal h3 {
+  margin: 0 0 0.5rem 0;
+  color: var(--text-title);
+  font-size: 18px;
+}
+
+.modal p {
+  margin: 0 0 1.5rem 0;
+  color: var(--text-subtitle);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.btn-danger {
+  background: var(--bg-container) !important;
+  border-color: #E8B4B0 !important;
+  color: #C0392B !important;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #FDF0EF !important;
+}
