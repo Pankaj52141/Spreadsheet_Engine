@@ -522,3 +522,16 @@ body {
 .btn-danger:hover:not(:disabled) {
   background: #FDF0EF !important;
 }
+
+/* ==================== Mobile Toolbar Fix ==================== */
+@media (max-width: 480px) {
+  .toolbar {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.4rem;
+  }
+
+  .toolbar-group {
+    flex-shrink: 0;
+  }
+}
